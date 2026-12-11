@@ -4,6 +4,7 @@ Build/
 DerivedDataCache/
 Intermediate/
 Saved/
+Android_ASTC/
 
 # Ignore Intermediate plugin files
 /Plugins/*/Intermediate
@@ -12,12 +13,8 @@ Saved/
 # Ignore plugin binaries
 /Plugins/**/Binaries
 
-# Keep MetaMovementSDK_Utility prebuilt native libraries; build output stays ignored.
-!/Plugins/MetaMovementSDK_Utility/Binaries/
-/Plugins/MetaMovementSDK_Utility/Binaries/**
-!/Plugins/MetaMovementSDK_Utility/Binaries/**/
-!/Plugins/MetaMovementSDK_Utility/Binaries/**/MetaMovementSDK_Utility.*
-!/Plugins/MetaMovementSDK_Utility/Binaries/**/libMetaMovementSDK_Utility.so
+# Ignore generated debug symbols
+/Plugins/MetaMovementSDK_Utility/Source/Thirdparty/MetaMovementSDK_Utility/Lib/Win64/*.pdb
 
 # IDEs
 .vs/
@@ -27,6 +24,7 @@ Saved/
 
 # Solution file
 *.sln
+*.slnx
 
 # Meta Quest agentic tooling: keep VS Code/Cursor workspace recommendations
 !.vscode/extensions.json

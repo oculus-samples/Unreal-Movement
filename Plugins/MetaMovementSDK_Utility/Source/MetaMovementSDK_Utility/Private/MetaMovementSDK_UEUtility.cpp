@@ -18,7 +18,7 @@ void FMetaMovementSDK_UtilityModule::StartupModule()
 #if PLATFORM_WINDOWS
 	FString DllPath = FPaths::Combine(
 		FPaths::ProjectPluginsDir(),
-		TEXT("MetaMovementSDK_Utility/Binaries/Win64/MetaMovementSDK_Utility.dll"));
+		TEXT("MetaMovementSDK_Utility/Source/Thirdparty/MetaMovementSDK_Utility/Lib/Win64/MetaMovementSDK_Utility.dll"));
 	DllHandle = FPlatformProcess::GetDllHandle(*DllPath);
 #elif PLATFORM_ANDROID
 	DllHandle = FPlatformProcess::GetDllHandle(TEXT("libMetaMovementSDK_Utility.so"));

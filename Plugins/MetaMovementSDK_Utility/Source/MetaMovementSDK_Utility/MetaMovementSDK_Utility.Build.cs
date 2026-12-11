@@ -52,12 +52,13 @@ public class MetaMovementSDK_Utility : ModuleRules
 			}
             );
 
-        string PluginRoot = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", ".."));
+        string ThirdPartyRoot = Path.GetFullPath(
+            Path.Combine(ModuleDirectory, "..", "Thirdparty", "MetaMovementSDK_Utility"));
 
         if (Target.Platform == UnrealTargetPlatform.Win64)
         {
-            string DllPath = Path.Combine(PluginRoot, "Binaries", "Win64", "MetaMovementSDK_Utility.dll");
-            string LibPath = Path.Combine(PluginRoot, "Binaries", "Win64", "MetaMovementSDK_Utility.lib");
+            string DllPath = Path.Combine(ThirdPartyRoot, "Lib", "Win64", "MetaMovementSDK_Utility.dll");
+            string LibPath = Path.Combine(ThirdPartyRoot, "Lib", "Win64", "MetaMovementSDK_Utility.lib");
 
             PublicAdditionalLibraries.Add(LibPath);
             RuntimeDependencies.Add(DllPath);
@@ -66,19 +67,19 @@ public class MetaMovementSDK_Utility : ModuleRules
 
         if (Target.Platform == UnrealTargetPlatform.Android)
         {
-            string AndroidLibPath = Path.Combine(PluginRoot, "Binaries", "Android", "libs", "arm64-v8a");
+            string AndroidLibPath = Path.Combine(ThirdPartyRoot, "Lib", "arm64-v8a");
             PublicRuntimeLibraryPaths.Add(AndroidLibPath);
             PublicAdditionalLibraries.Add(Path.Combine(AndroidLibPath, "libMetaMovementSDK_Utility.so"));
 
             // MetaMovementSDK_Utility.xml is responsible for copying over the .so library
             AdditionalPropertiesForReceipt.Add("AndroidPlugin",
-                Path.Combine(PluginRoot, "MetaMovementSDK_Utility.xml"));
+                Path.Combine(ThirdPartyRoot, "MetaMovementSDK_Utility.xml"));
         }
 
         if (Target.Platform == UnrealTargetPlatform.Mac)
         {
             string MacArchFolder = Target.Architecture == UnrealArch.Arm64 ? "Mac-ARM" : "Mac-x86-64";
-            string DylibPath = Path.Combine(PluginRoot, "Binaries", MacArchFolder, "MetaMovementSDK_Utility.dylib");
+            string DylibPath = Path.Combine(ThirdPartyRoot, "Lib", MacArchFolder, "MetaMovementSDK_Utility.dylib");
 
             PublicAdditionalLibraries.Add(DylibPath);
             RuntimeDependencies.Add(DylibPath);
@@ -87,7 +88,7 @@ public class MetaMovementSDK_Utility : ModuleRules
 
         if (Target.Platform == UnrealTargetPlatform.Linux)
         {
-            string LinuxLibPath = Path.Combine(PluginRoot, "Binaries", "Linux");
+            string LinuxLibPath = Path.Combine(ThirdPartyRoot, "Lib", "Linux");
             string SoPath = Path.Combine(LinuxLibPath, "MetaMovementSDK_Utility.so");
 
             PublicRuntimeLibraryPaths.Add(LinuxLibPath);

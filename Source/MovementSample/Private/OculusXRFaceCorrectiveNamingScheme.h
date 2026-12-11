@@ -30,9 +30,8 @@ public:
 	virtual ~NamingScheme() = default;
 
 	/**
-	 * Parses all proved shape names looking for known corrective shapes. Shapes that are not
-	 * parseable are assumed to be driver shapes, but a warning is surfaced if a driver is
-	 * found after one or more correctives has already been found.
+	 * Parses all provided shape names looking for known corrective shapes. Shapes that are not
+	 * parseable are assumed to be driver shapes.
 	 */
 	TArray<TSharedPtr<ICorrectiveShape>> ParseCorrectives(TArray<FName> MorphTargetNames);
 

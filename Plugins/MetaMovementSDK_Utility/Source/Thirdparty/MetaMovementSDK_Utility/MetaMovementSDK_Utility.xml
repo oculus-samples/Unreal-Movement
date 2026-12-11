@@ -13,7 +13,7 @@
 	<resourceCopies>
 		<isArch arch="arm64-v8a">
 			<log text="Copying libMetaMovementSDK_Utility.so"/>
-			<copyFile src="$S(PluginDir)/Binaries/Android/libs/arm64-v8a/libMetaMovementSDK_Utility.so" dst="$S(BuildDir)/libs/arm64-v8a/libMetaMovementSDK_Utility.so"/>
+			<copyFile src="$S(PluginDir)/Lib/arm64-v8a/libMetaMovementSDK_Utility.so" dst="$S(BuildDir)/libs/arm64-v8a/libMetaMovementSDK_Utility.so"/>
 		</isArch>
 	</resourceCopies>
 
@@ -26,4 +26,3 @@
 		</if>
 	</soLoadLibrary>
 </root>
-

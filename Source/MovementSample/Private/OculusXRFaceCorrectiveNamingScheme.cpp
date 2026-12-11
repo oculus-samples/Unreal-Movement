@@ -7,12 +7,12 @@ LICENSE file in the root directory of this source tree.
 */
 
 #include "OculusXRFaceCorrectiveNamingScheme.h"
+#include "MovementSample/MovementSample.h"
 
 TArray<TSharedPtr<ICorrectiveShape>> NamingScheme::ParseCorrectives(TArray<FName> MorphTargetNames)
 {
 	TArray<TSharedPtr<ICorrectiveShape>> CorrectiveShapes;
 
-	auto CorrectiveFound = false;
 	auto PartialInBetweens = new TArray<Partial*>();
 
 	for (int shapeIndex = 0; shapeIndex < MorphTargetNames.Num(); shapeIndex++)
@@ -20,16 +20,10 @@ TArray<TSharedPtr<ICorrectiveShape>> NamingScheme::ParseCorrectives(TArray<FName
 		if (TSharedPtr<Combination> Combination = MakeShareable(new struct Combination); TryParseCombination(MorphTargetNames, shapeIndex, Combination))
 		{
 			CorrectiveShapes.Add(Combination);
-			CorrectiveFound = true;
 		}
 		else if (Partial* InBetween = new struct Partial(); TryParseInBetween(MorphTargetNames, shapeIndex, InBetween))
 		{
 			PartialInBetweens->Add(InBetween);
-			CorrectiveFound = true;
-		}
-		else if (CorrectiveFound)
-		{
-			UE_LOG(LogTemp, Error, TEXT("Found unparseable shape name %s and assumed driver shape after finding one or more valid corrective shapes."), *MorphTargetNames[shapeIndex].ToString())
 		}
 	}
 
@@ -42,7 +36,7 @@ TArray<TSharedPtr<ICorrectiveShape>> NamingScheme::ParseCorrectives(TArray<FName
 			CorrectiveShapes.Add(inBetween);
 		}
 		else
-			UE_LOG(LogTemp, Error, TEXT("Invalid InBetween Corrective"))
+			UE_LOG(LogOculusXRMovementSample, Error, TEXT("Invalid InBetween Corrective"))
 	}
 
 	return CorrectiveShapes;
@@ -84,7 +78,7 @@ bool NamingSchemes::NamingSchemeV0::TryParseCombination(TArray<FName>& MorphTarg
 		}
 		else
 		{
-			UE_LOG(LogTemp, Error, TEXT("Could not find shape %s"), *Element)
+			UE_LOG(LogOculusXRMovementSample, Error, TEXT("Could not find shape %s"), *Element)
 			return false;
 		}
 	}
@@ -106,7 +100,7 @@ bool NamingSchemes::NamingSchemeV0::FindDriver(TArray<FName>& MorphTargetNames, 
 
 	if (Suffix.Len() > 2)
 	{
-		UE_LOG(LogTemp, Error, TEXT("Expected suffix of length 0-2, got %s"), *Suffix);
+		UE_LOG(LogOculusXRMovementSample, Error, TEXT("Expected suffix of length 0-2, got %s"), *Suffix);
 	}
 
 	if (Suffix.Len() > 0)
@@ -134,7 +128,7 @@ bool NamingSchemes::NamingSchemeV0::FindDriver(TArray<FName>& MorphTargetNames, 
 			return true;
 		}
 
-		FString DriverNameString2 = FString::Printf(TEXT("%s_%c"), *DriverName.ToString(), Suffix[0]);
+		FString DriverNameString2 = FString::Printf(TEXT("%s_%s"), *DriverName.ToString(), *Suffix);
 		FName DriverNameFName2(*DriverNameString2);
 		DriverIndex = MorphTargetNames.IndexOfByKey(DriverNameFName2);
 
@@ -169,7 +163,7 @@ bool NamingSchemes::NamingSchemeV0::TryParseInBetween(TArray<FName>& MorphTarget
 
 	if (PeakValue <= 0 || PeakValue >= 100)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("Parsed value in %s is outside of (0, 100): %d"), *MorphTargetName.ToString(), PeakValue);
+		UE_LOG(LogOculusXRMovementSample, Warning, TEXT("Parsed value in %s is outside of (0, 100): %d"), *MorphTargetName.ToString(), PeakValue);
 		return false;
 	}
 
@@ -182,7 +176,7 @@ bool NamingSchemes::NamingSchemeV0::TryParseInBetween(TArray<FName>& MorphTarget
 	if (!FindDriver(MorphTargetNames, DriverName, Suffix, Result))
 	{
 		// combination = ; ????????
-		UE_LOG(LogTemp, Error, TEXT("Could not find shape %s"), *DriverName.ToString())
+		UE_LOG(LogOculusXRMovementSample, Error, TEXT("Could not find shape %s"), *DriverName.ToString())
 		return false;
 	}
 
